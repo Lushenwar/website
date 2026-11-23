@@ -6,7 +6,7 @@ document.querySelectorAll('.more').forEach(b => b.onclick = () => {
 
 const tick = () => document.querySelectorAll('[data-tz]').forEach(el =>
   el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit' }));
-tick(); setInterval(tick, 10000);
+tick(); setInterval(tick, 1000);
 
 // dot grid: a glow centred on the cursor that trails behind it and fades out slowly when the mouse stops
 const cv = document.getElementById('bg'), ctx = cv.getContext('2d'), GAP = 22, R = 110;
@@ -18,10 +18,16 @@ const frame = now => {
   glow = now - last < 120 ? Math.min(1, glow + .08) : glow * .965;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
   ctx.fillStyle = getComputedStyle(document.body).color;
+  ctx.globalAlpha = .1; ctx.beginPath();
+  const hot = [];
   for (let x = GAP / 2; x < w; x += GAP) for (let y = GAP / 2; y < h; y += GAP) {
     const d = Math.hypot(x - mx, y - my), k = d < R ? (1 - d / R) ** 2 * glow : 0;
-    ctx.globalAlpha = .1 + .5 * k;
-    ctx.beginPath(); ctx.arc(x, y, .9 + 1.1 * k, 0, 7); ctx.fill();
+    if (k > .001) hot.push(x, y, k); else { ctx.moveTo(x + .9, y); ctx.arc(x, y, .9, 0, 7); }
+  }
+  ctx.fill();
+  for (let i = 0; i < hot.length; i += 3) {
+    const k = hot[i + 2]; ctx.globalAlpha = .1 + .5 * k;
+    ctx.beginPath(); ctx.arc(hot[i], hot[i + 1], .9 + 1.1 * k, 0, 7); ctx.fill();
   }
   running = glow > .005 || Math.abs(tx - mx) + Math.abs(ty - my) > .5;
   if (running) requestAnimationFrame(frame);
@@ -40,7 +46,8 @@ kick();
 const pv = document.getElementById('pv');
 if (pv && matchMedia('(hover: hover)').matches) document.querySelectorAll('[data-preview]').forEach(a => {
   const t = a.closest('.card') || a, img = pv.firstChild, cap = pv.lastChild;
-  t.onmouseenter = () => { img.src = a.dataset.preview; cap.textContent = a.dataset.cap || ''; pv.classList.add('on'); };
+  new Image().src = a.dataset.preview; // preload, so the previous preview never flashes
+  t.onmouseenter = e => { img.src = a.dataset.preview; cap.textContent = a.dataset.cap || ''; t.onmousemove(e); pv.classList.add('on'); };
   t.onmouseleave = () => pv.classList.remove('on');
   t.onmousemove = e => {
     const x = Math.min(e.clientX + 20, innerWidth - pv.offsetWidth - 12);

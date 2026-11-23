@@ -3,6 +3,7 @@
   :root { --bg: #0d0f12; --fg: #ececea; --muted: #8f8f8c; --line: #33363a; --card: #16181c; }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   background: var(--bg); color: var(--fg);
   font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -57,6 +58,7 @@ a.out:hover::after, a.out:focus-visible::after { opacity: 1; transform: none; }
 .reveal p { padding: 6px 0 0 40px; }
 .expand p { padding-top: 12px; }
 .item:hover > .reveal, .item:focus-within > .reveal, .open > .expand { grid-template-rows: 1fr; opacity: 1; }
+.item:hover > .reveal { transition-delay: .12s; }
 @media (hover: none) { .reveal { grid-template-rows: 1fr; opacity: 1; } }
 
 .more { margin-top: 10px; background: none; border: 0; font: inherit; font-size: 15px; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: color .2s; }

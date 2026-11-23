@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -147,7 +147,7 @@
   <footer>© 2026 ryan qi<span id="views"></span></footer>
 </main>
 <div id="tip" role="tooltip"></div>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=8"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
   // the map: nodes [x, y, label, kind, href], kind p = built, c = idea, n = next
@@ -179,13 +179,17 @@
     if (label) el('text', { x: mx, y: (y1 + y2) / 2 - 6, 'text-anchor': 'middle' }, g).textContent = label;
   });
   const tip = document.getElementById('tip');
+  const place = e => {
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 12) + 'px';
+    tip.style.top = (e.clientY + 18 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 12 : e.clientY + 18) + 'px';
+  };
   Object.entries(N).forEach(([id, [x, y, label, kind, href, desc]], i) => {
     const a = el('a', { href, class: `node ${kind}`, 'data-id': id, style: `animation-delay:${.2 + i * .05}s` });
     if (href.startsWith('http')) a.setAttribute('target', '_blank');
     el('circle', { cx: x, cy: y, r: kind === 'n' ? 9 : 6 }, a);
     if (kind === 'n') el('circle', { class: 'ring', cx: x, cy: y, r: 9 }, a);
     el('text', { x, y: y + 24, 'text-anchor': 'middle' }, a).textContent = label;
-    a.addEventListener('pointerenter', () => {
+    a.addEventListener('pointerenter', e => {
       svg.classList.add('focus');
       svg.querySelectorAll('.edge').forEach(g => {
         const on = g.dataset.a === id || g.dataset.b === id;
@@ -193,12 +197,9 @@
         if (on) svg.querySelectorAll(`[data-id="${g.dataset.a}"],[data-id="${g.dataset.b}"]`).forEach(n => n.classList.add('hot'));
       });
       a.classList.add('hot');
-      tip.textContent = desc; tip.classList.add('on');
+      tip.textContent = desc; place(e); tip.classList.add('on');
     });
-    a.addEventListener('pointermove', e => {
-      tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 12) + 'px';
-      tip.style.top = e.clientY + 18 + 'px';
-    });
+    a.addEventListener('pointermove', place);
     a.addEventListener('pointerleave', () => { tip.classList.remove('on'); svg.classList.remove('focus'); svg.querySelectorAll('.hot').forEach(n => n.classList.remove('hot')); });
   });
 

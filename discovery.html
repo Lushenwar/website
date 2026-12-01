@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -29,6 +29,8 @@
   <div class="next" id="next">
     <div class="stack" aria-hidden="true"><img class="logo" src="img/pytorch.png" alt=""><img class="logo" src="img/vllm.png" alt=""></div>
     <h3>an LLM inference server from scratch</h3>
+    <div class="phases" role="img" aria-label="phase 1 of 10 in progress"><i class="d" title="phase 0: model from scratch"></i><i class="c" title="phase 1: naive batching + bench harness"></i><i class="" title="phase 2: paged kv cache"></i><i class="" title="phase 3: continuous batching scheduler"></i><i class="" title="phase 4: streaming http server"></i><i class="" title="phase 5: benchmarks vs naive & vllm"></i><i class="" title="phase 6: triton paged attention"></i><i class="" title="phase 7: chunked prefill"></i><i class="" title="phase 8: prefix caching"></i><i class="" title="phase 9: cuda graphs for decode"></i></div>
+    <p class="cap">phase 1 of 10 · baseline built, benchmarking it on a gpu · next: the paged kv cache</p>
     <p class="why">The model is the ML half; the rest is infra: deciding which requests run together, where their memory lives, and how fast tokens come back.</p>
     <p>Continuous batching and a paged KV cache in PyTorch for Qwen2.5-0.5B, benchmarked on tokens/sec and time to first token against naive batching, then vLLM.</p>
     <p>So far I've written the model itself from scratch (RoPE, grouped-query attention, the works), and it matches Hugging Face token for token. On top of that sits the baseline to beat: plain static batching behind an OpenAI-style API, plus a load tester that fires bursty traffic at it and records the p99s.</p>

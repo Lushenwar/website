@@ -23,17 +23,18 @@
   <p class="lede">What I'm exploring, and how one idea led into the next. Hover a node to see what it connects to; click to jump to the note.</p>
 
   <div class="mapwrap"><svg class="map" id="map" viewBox="0 0 640 420" role="img" aria-label="Map of how projects lead into concepts and into the next build"></svg></div>
-  <p class="legend"><span><i class="lg p"></i>things I've built</span><span><i class="lg c"></i>ideas</span><span><i class="lg n"></i>building next</span></p>
+  <p class="legend"><span><i class="lg p"></i>things I've built</span><span><i class="lg c"></i>ideas</span><span><i class="lg n"></i>building now</span></p>
 
-  <h2>building next</h2>
+  <h2>building now</h2>
   <div class="next" id="next">
     <div class="stack" aria-hidden="true"><img class="logo" src="img/pytorch.png" alt=""><img class="logo" src="img/vllm.png" alt=""></div>
     <h3>an LLM inference server from scratch</h3>
     <p class="why">The model is the ML half; the rest is infra: deciding which requests run together, where their memory lives, and how fast tokens come back.</p>
-    <p>Continuous batching and a paged KV cache in PyTorch for a small 0.5–1B model, benchmarked on tokens/sec and time to first token against naive batching, then vLLM.</p>
+    <p>Continuous batching and a paged KV cache in PyTorch for Qwen2.5-0.5B, benchmarked on tokens/sec and time to first token against naive batching, then vLLM.</p>
+    <p>So far I've written the model itself from scratch (RoPE, grouped-query attention, the works), and it matches Hugging Face token for token. On top of that sits the baseline to beat: plain static batching behind an OpenAI-style API, plus a load tester that fires bursty traffic at it and records the p99s.</p>
     <svg class="fig wide" viewBox="0 0 320 44" aria-label="KV cache as a pool of fixed blocks handed out to requests"><g class="blocks"></g></svg>
     <p class="cap">a fixed pool of KV blocks, handed out to requests and returned when they finish</p>
-    <p>The pool is allocated up front, so nothing gets allocated in the middle of a request.</p>
+    <p>That pool is next. It's allocated up front, so nothing gets allocated in the middle of a request.</p>
   </div>
 
   <h2>databases &amp; infra</h2>
@@ -101,7 +102,7 @@
   </article>
 
   <h2>ml systems</h2>
-  <p class="from">where the next project lives</p>
+  <p class="from">where the current project lives</p>
 
   <article class="note" id="prefix">
     <div>
@@ -165,7 +166,7 @@
     prefix:   [400, 200, 'prefix caching', 'c', '#prefix', 'Reuse a computed prompt across requests.'],
     metrics:  [400, 330, 'serving metrics', 'c', '#metrics', 'Users feel the p99, not the average.'],
     context:  [560, 120, 'long context', 'c', '#context', 'Twice the length, four times the attention cost.'],
-    next:     [560, 270, 'inference server', 'n', '#next', 'Next build: batching plus a paged KV cache.'],
+    next:     [560, 270, 'inference server', 'n', '#next', 'Building now: batching plus a paged KV cache.'],
   };
   const E = [
     ['ferryman', 'cdc'], ['ferryman', 'backfill'], ['cdc', 'cutover'], ['backfill', 'cutover'],
